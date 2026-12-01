@@ -1,0 +1,70 @@
+# Bottling-line incident. Node A is the query node and stores Line 2.
+# Node B stores Line 1, Line 3, and the shared compressed-air supply.
+# Ports match MQTT/factory/README.md (standalone-operator, then operator).
+
+scenario_date: "2026-03-18"
+# Clock for the scenario and the live publisher. Row timestamps are UTC.
+timezone: UTC
+seed: 20260318
+dbms: mydb
+site: bottling_plant
+# Ledger address from the host's point of view. Message clients do not use
+# this value; they send master_node=!ledger_conn so the node uses its own
+# ledger connection (host.docker.internal:32148 inside these containers).
+master_node: host.docker.internal:32148
+
+nodes:
+  a:
+    broker_host: 127.0.0.1
+    broker_port: 32150
+    rest: http://127.0.0.1:32149
+  b:
+    broker_host: 127.0.0.1
+    broker_port: 32160
+    rest: http://127.0.0.1:32159
+
+publish:
+  qos: 0
+  retain: false
+  # Live mode waits this many real seconds between samples. Each row is
+  # stamped with the current time. --sleep overrides this.
+  live_sleep_seconds: 1.0
+  # --once replay. 0 sends the 08:40-09:50 shift immediately.
+  replay_sleep_seconds: 0.0
+
+# Production window in the plant timezone. Outside it the line is idle.
+shift:
+  start: "06:00"
+  end: "18:00"
+
+production:
+  # Active format Line 1 is supplying. The batch id is L1-<YYYYMMDD>-A.
+  effective_local: "06:00"
+
+timeline:
+  start: "08:40"
+  end: "09:50"
+  line3_restart: "09:12"
+  line3_running: "09:13"
+  supply_decline_end: "09:18"
+  supply_low_end: "09:29"
+  inlet_below_min: "09:16"
+  inlet_above_min: "09:34"
+  supply_recovered: "09:36"
+  inspection_delay_minutes: 4
+
+signals:
+  supply_normal_kpa: 690
+  supply_low_kpa: 530
+  inlet_normal_kpa: 618
+  inlet_low_kpa: 460
+  pressure_noise_kpa: 1.5
+  inlet_pressure_min_kpa: 550
+  torque_setpoint_nm: 1.8
+  torque_baseline_band_nm: 0.04
+  torque_incident_band_nm: 0.18
+  torque_incident_offset_nm: -0.08
+  inspected_min: 100
+  inspected_max: 140
+  baseline_reject_fraction: 0.008
+  incident_reject_fraction: 0.07

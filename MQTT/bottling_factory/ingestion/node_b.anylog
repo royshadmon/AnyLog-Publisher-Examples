@@ -1,0 +1,65 @@
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_b/src/line1_bottle_format and
+    dbms="mydb" and
+    table="line1_bottle_format" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.bottle_format.str="bring [bottle_format]" and
+    column.batch_id.str="bring [batch_id]" and
+    column.effective_time.timestamp="bring [effective_time]"
+  )>
+
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_b/src/line3_run_state and
+    dbms="mydb" and
+    table="line3_run_state" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.run_state.str="bring [run_state]"
+  )>
+
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_b/src/air_supply_pressure and
+    dbms="mydb" and
+    table="air_supply_pressure" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.sensor_id.str="bring [sensor_id]" and
+    column.pressure_kpa.float="bring [pressure_kpa]"
+  )>

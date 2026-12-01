@@ -1,0 +1,90 @@
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_a/src/capper_settings and
+    dbms="mydb" and
+    table="capper_settings" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.bottle_format.str="bring [bottle_format]" and
+    column.torque_setpoint_nm.float="bring [torque_setpoint_nm]" and
+    column.inlet_pressure_min_kpa.float="bring [inlet_pressure_min_kpa]"
+  )>
+
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_a/src/capper_torque and
+    dbms="mydb" and
+    table="capper_torque" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.sensor_id.str="bring [sensor_id]" and
+    column.torque_nm.float="bring [torque_nm]"
+  )>
+
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_a/src/capper_inlet_pressure and
+    dbms="mydb" and
+    table="capper_inlet_pressure" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.sensor_id.str="bring [sensor_id]" and
+    column.pressure_kpa.float="bring [pressure_kpa]"
+  )>
+
+<run msg client where
+  broker=local and
+  user-agent=anylog and
+  master_node=!ledger_conn and
+  log=false and
+  topic=(
+    name=mqtt/node_a/src/inspection_counts and
+    dbms="mydb" and
+    table="inspection_counts" and
+    dynamic=true and
+    column.timestamp.timestamp="bring [timestamp]" and
+    column.scenario_id.str="bring [scenario_id]" and
+    column.event_id.str="bring [event_id]" and
+    column.data_label.str="bring [data_label]" and
+    column.plant_timezone.str="bring [plant_timezone]" and
+    column.site.str="bring [site]" and
+    column.line.str="bring [line]" and
+    column.asset.str="bring [asset]" and
+    column.sensor_id.str="bring [sensor_id]" and
+    column.interval_seconds.int="bring [interval_seconds]" and
+    column.bottles_inspected.int="bring [bottles_inspected]" and
+    column.bottles_rejected_improper_cap.int="bring [bottles_rejected_improper_cap]"
+  )>

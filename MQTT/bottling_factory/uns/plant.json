@@ -1,0 +1,631 @@
+[
+  {
+    "object": {
+      "name": "asset_bottling_plant",
+      "description": "Bottling plant. Measurement timestamps and the plant clock are UTC.",
+      "timezone": "UTC",
+      "site": "bottling_plant"
+    }
+  },
+  {
+    "uns": {
+      "name": "bottling_plant",
+      "namespace": "bottling_plant",
+      "object_id": "asset_bottling_plant",
+      "isa95": {
+        "level": "L3",
+        "entity": "Site",
+        "standard": "ISA-95"
+      },
+      "timezone": "UTC"
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_1",
+      "description": "Line 1 produces the bottles consumed by Line 2."
+    }
+  },
+  {
+    "uns": {
+      "name": "line_1",
+      "namespace": "bottling_plant/line_1",
+      "object_id": "asset_line_1",
+      "isa95": {
+        "level": "L2",
+        "entity": "Area",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_1_production",
+      "description": "Line 1 production records, including the bottle format in effect."
+    }
+  },
+  {
+    "uns": {
+      "name": "production",
+      "namespace": "bottling_plant/line_1/production",
+      "object_id": "asset_line_1_production",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Center",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_line1_bottle_format",
+      "description": "Bottle format Line 1 is supplying, with the batch id and the UTC time that batch became effective.",
+      "dbms": "mydb",
+      "table": "line1_bottle_format",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "bottle_format",
+        "batch_id",
+        "effective_time"
+      ],
+      "where": "line = 'line_1' and asset = 'bottle_supply'",
+      "unit": "format code"
+    }
+  },
+  {
+    "uns": {
+      "name": "bottle_format",
+      "namespace": "bottling_plant/line_1/production/bottle_format",
+      "object_id": "object for MQTT mqtt/node_b/src/line1_bottle_format",
+      "dbms": "mydb",
+      "table": "line1_bottle_format",
+      "where": "line = 'line_1' and asset = 'bottle_supply'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_2",
+      "description": "Line 2 fills, caps, and inspects bottles."
+    }
+  },
+  {
+    "uns": {
+      "name": "line_2",
+      "namespace": "bottling_plant/line_2",
+      "object_id": "asset_line_2",
+      "isa95": {
+        "level": "L2",
+        "entity": "Area",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_2_filler",
+      "description": "Line 2 filler. Filled bottles leave this machine for the capper."
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_2_capper",
+      "description": "Line 2 capper. It applies caps to bottles from the filler."
+    }
+  },
+  {
+    "uns": {
+      "name": "capper",
+      "namespace": "bottling_plant/line_2/capper",
+      "object_id": "asset_line_2_capper",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Center",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_capper_settings",
+      "description": "Active Line 2 capper settings, including bottle format, torque setpoint, and minimum inlet pressure.",
+      "dbms": "mydb",
+      "table": "capper_settings",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "bottle_format",
+        "torque_setpoint_nm",
+        "inlet_pressure_min_kpa"
+      ],
+      "where": "line = 'line_2' and asset = 'capper'",
+      "unit": "N\u00b7m and kPa"
+    }
+  },
+  {
+    "uns": {
+      "name": "settings",
+      "namespace": "bottling_plant/line_2/capper/settings",
+      "object_id": "object for MQTT mqtt/node_a/src/capper_settings",
+      "dbms": "mydb",
+      "table": "capper_settings",
+      "where": "line = 'line_2' and asset = 'capper'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_capper_torque",
+      "description": "Measured capping torque on Line 2.",
+      "dbms": "mydb",
+      "table": "capper_torque",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "sensor_id",
+        "torque_nm"
+      ],
+      "where": "line = 'line_2' and asset = 'capper'",
+      "unit": "N\u00b7m",
+      "sensor_id": "TQ-L2-CAPPER"
+    }
+  },
+  {
+    "uns": {
+      "name": "torque_nm",
+      "namespace": "bottling_plant/line_2/capper/torque_nm",
+      "object_id": "object for MQTT mqtt/node_a/src/capper_torque",
+      "dbms": "mydb",
+      "table": "capper_torque",
+      "where": "line = 'line_2' and asset = 'capper'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      },
+      "unit": "N\u00b7m"
+    }
+  },
+  {
+    "object": {
+      "name": "meas_capper_inlet_pressure",
+      "description": "Pressure at the Line 2 capper inlet.",
+      "dbms": "mydb",
+      "table": "capper_inlet_pressure",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "sensor_id",
+        "pressure_kpa"
+      ],
+      "where": "line = 'line_2' and asset = 'capper_inlet'",
+      "unit": "kPa",
+      "sensor_id": "PT-L2-CAPPER-INLET"
+    }
+  },
+  {
+    "uns": {
+      "name": "inlet_pressure_kpa",
+      "namespace": "bottling_plant/line_2/capper/inlet_pressure_kpa",
+      "object_id": "object for MQTT mqtt/node_a/src/capper_inlet_pressure",
+      "dbms": "mydb",
+      "table": "capper_inlet_pressure",
+      "where": "line = 'line_2' and asset = 'capper_inlet'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      },
+      "unit": "kPa"
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_2_inspection",
+      "description": "Line 2 inspection station. It checks caps after the capper."
+    }
+  },
+  {
+    "uns": {
+      "name": "inspection",
+      "namespace": "bottling_plant/line_2/inspection",
+      "object_id": "asset_line_2_inspection",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Center",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_inspection_counts",
+      "description": "Line 2 inspection counts for one interval. Reject rate is sum(bottles_rejected_improper_cap) / sum(bottles_inspected). bottles_rejected_improper_cap counts bottles rejected for improperly seated caps.",
+      "dbms": "mydb",
+      "table": "inspection_counts",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "sensor_id",
+        "interval_seconds",
+        "bottles_inspected",
+        "bottles_rejected_improper_cap"
+      ],
+      "where": "line = 'line_2' and asset = 'inspection'",
+      "unit": "count per interval",
+      "sensor_id": "VIS-L2-CAPS"
+    }
+  },
+  {
+    "uns": {
+      "name": "counts",
+      "namespace": "bottling_plant/line_2/inspection/counts",
+      "object_id": "object for MQTT mqtt/node_a/src/inspection_counts",
+      "dbms": "mydb",
+      "table": "inspection_counts",
+      "where": "line = 'line_2' and asset = 'inspection'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_line_3",
+      "description": "Line 3. Run state is recorded for this line, and the line draws compressed air from the shared supply."
+    }
+  },
+  {
+    "uns": {
+      "name": "line_3",
+      "namespace": "bottling_plant/line_3",
+      "object_id": "asset_line_3",
+      "isa95": {
+        "level": "L2",
+        "entity": "Area",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_line3_run_state",
+      "description": "Line 3 run-state samples. Values are stopped, starting, and running.",
+      "dbms": "mydb",
+      "table": "line3_run_state",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "run_state"
+      ],
+      "where": "line = 'line_3' and asset = 'line'",
+      "unit": "state"
+    }
+  },
+  {
+    "uns": {
+      "name": "run_state",
+      "namespace": "bottling_plant/line_3/run_state",
+      "object_id": "object for MQTT mqtt/node_b/src/line3_run_state",
+      "dbms": "mydb",
+      "table": "line3_run_state",
+      "where": "line = 'line_3' and asset = 'line'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_utilities",
+      "description": "Plant utilities."
+    }
+  },
+  {
+    "uns": {
+      "name": "utilities",
+      "namespace": "bottling_plant/utilities",
+      "object_id": "asset_utilities",
+      "isa95": {
+        "level": "L2",
+        "entity": "Area",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "asset_compressed_air_supply",
+      "description": "Compressed-air supply header."
+    }
+  },
+  {
+    "uns": {
+      "name": "compressed_air",
+      "namespace": "bottling_plant/utilities/compressed_air",
+      "object_id": "asset_compressed_air_supply",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Center",
+        "standard": "ISA-95"
+      }
+    }
+  },
+  {
+    "object": {
+      "name": "meas_air_supply_pressure",
+      "description": "Pressure at the compressed-air supply header.",
+      "dbms": "mydb",
+      "table": "air_supply_pressure",
+      "column": [
+        "timestamp",
+        "scenario_id",
+        "event_id",
+        "data_label",
+        "plant_timezone",
+        "site",
+        "line",
+        "asset",
+        "sensor_id",
+        "pressure_kpa"
+      ],
+      "where": "line = 'utilities' and asset = 'compressed_air_supply'",
+      "unit": "kPa",
+      "sensor_id": "PT-AIR-SUPPLY"
+    }
+  },
+  {
+    "uns": {
+      "name": "supply_pressure_kpa",
+      "namespace": "bottling_plant/utilities/compressed_air/supply_pressure_kpa",
+      "object_id": "object for MQTT mqtt/node_b/src/air_supply_pressure",
+      "dbms": "mydb",
+      "table": "air_supply_pressure",
+      "where": "line = 'utilities' and asset = 'compressed_air_supply'",
+      "isa95": {
+        "level": "L1",
+        "entity": "Work Unit",
+        "standard": "ISA-95"
+      },
+      "unit": "kPa"
+    }
+  },
+  {
+    "object": {
+      "name": "asset_knowledge",
+      "description": "Relationships among bottling assets. Children group supplies, feeds, draws_from, and measures links."
+    }
+  },
+  {
+    "uns": {
+      "name": "knowledge",
+      "namespace": "bottling_plant/knowledge",
+      "object_id": "asset_knowledge",
+      "description": "Asset relationships that are not the parent-child equipment tree."
+    }
+  },
+  {
+    "object": {
+      "name": "group_supplies",
+      "description": "Which asset supplies material to which asset."
+    }
+  },
+  {
+    "uns": {
+      "name": "supplies",
+      "namespace": "bottling_plant/knowledge/supplies",
+      "object_id": "group_supplies",
+      "description": "Material supply. The subject supplies the target."
+    }
+  },
+  {
+    "object": {
+      "name": "rel_line1_supplies_line2",
+      "description": "Line 1 supplies bottles to Line 2.",
+      "relation": "supplies",
+      "subject": "asset_line_1",
+      "target": "asset_line_2"
+    }
+  },
+  {
+    "uns": {
+      "name": "line_1_to_line_2",
+      "namespace": "bottling_plant/knowledge/supplies/line_1_to_line_2",
+      "object_id": "rel_line1_supplies_line2",
+      "relation": "supplies"
+    }
+  },
+  {
+    "object": {
+      "name": "group_feeds",
+      "description": "Process flow. The subject feeds the target."
+    }
+  },
+  {
+    "uns": {
+      "name": "feeds",
+      "namespace": "bottling_plant/knowledge/feeds",
+      "object_id": "group_feeds",
+      "description": "On Line 2 the filler feeds the capper, and the capper feeds inspection."
+    }
+  },
+  {
+    "object": {
+      "name": "rel_filler_feeds_capper",
+      "description": "On Line 2, the filler feeds the capper.",
+      "relation": "feeds",
+      "subject": "asset_line_2_filler",
+      "target": "asset_line_2_capper"
+    }
+  },
+  {
+    "uns": {
+      "name": "filler_to_capper",
+      "namespace": "bottling_plant/knowledge/feeds/filler_to_capper",
+      "object_id": "rel_filler_feeds_capper",
+      "relation": "feeds"
+    }
+  },
+  {
+    "object": {
+      "name": "rel_capper_feeds_inspection",
+      "description": "On Line 2, the capper feeds the inspection station.",
+      "relation": "feeds",
+      "subject": "asset_line_2_capper",
+      "target": "asset_line_2_inspection"
+    }
+  },
+  {
+    "uns": {
+      "name": "capper_to_inspection",
+      "namespace": "bottling_plant/knowledge/feeds/capper_to_inspection",
+      "object_id": "rel_capper_feeds_inspection",
+      "relation": "feeds"
+    }
+  },
+  {
+    "object": {
+      "name": "group_draws_from",
+      "description": "Which equipment draws from a shared utility."
+    }
+  },
+  {
+    "uns": {
+      "name": "draws_from",
+      "namespace": "bottling_plant/knowledge/draws_from",
+      "object_id": "group_draws_from",
+      "description": "Utility consumers. The subject draws from the target."
+    }
+  },
+  {
+    "object": {
+      "name": "rel_line2_capper_draws_from_air",
+      "description": "The Line 2 capper draws compressed air from the shared supply.",
+      "relation": "draws_from",
+      "subject": "asset_line_2_capper",
+      "target": "asset_compressed_air_supply"
+    }
+  },
+  {
+    "uns": {
+      "name": "line_2_capper",
+      "namespace": "bottling_plant/knowledge/draws_from/line_2_capper",
+      "object_id": "rel_line2_capper_draws_from_air",
+      "relation": "draws_from"
+    }
+  },
+  {
+    "object": {
+      "name": "rel_line3_equipment_draws_from_air",
+      "description": "Line 3 draws compressed air from the shared supply.",
+      "relation": "draws_from",
+      "subject": "asset_line_3",
+      "target": "asset_compressed_air_supply"
+    }
+  },
+  {
+    "uns": {
+      "name": "line_3_equipment",
+      "namespace": "bottling_plant/knowledge/draws_from/line_3_equipment",
+      "object_id": "rel_line3_equipment_draws_from_air",
+      "relation": "draws_from"
+    }
+  },
+  {
+    "object": {
+      "name": "group_measures",
+      "description": "Which sensor measures which asset."
+    }
+  },
+  {
+    "uns": {
+      "name": "measures",
+      "namespace": "bottling_plant/knowledge/measures",
+      "object_id": "group_measures",
+      "description": "Sensor relationship. The subject measures the target."
+    }
+  },
+  {
+    "object": {
+      "name": "rel_supply_sensor_measures_air",
+      "description": "The supply-pressure sensor measures the shared compressed-air supply.",
+      "relation": "measures",
+      "subject": "object for MQTT mqtt/node_b/src/air_supply_pressure",
+      "target": "asset_compressed_air_supply"
+    }
+  },
+  {
+    "uns": {
+      "name": "supply_pressure",
+      "namespace": "bottling_plant/knowledge/measures/supply_pressure",
+      "object_id": "rel_supply_sensor_measures_air",
+      "relation": "measures"
+    }
+  },
+  {
+    "object": {
+      "name": "rel_inlet_sensor_measures_capper",
+      "description": "The inlet-pressure sensor measures pressure at the Line 2 capper inlet.",
+      "relation": "measures",
+      "subject": "object for MQTT mqtt/node_a/src/capper_inlet_pressure",
+      "target": "asset_line_2_capper"
+    }
+  },
+  {
+    "uns": {
+      "name": "inlet_pressure",
+      "namespace": "bottling_plant/knowledge/measures/inlet_pressure",
+      "object_id": "rel_inlet_sensor_measures_capper",
+      "relation": "measures"
+    }
+  }
+]

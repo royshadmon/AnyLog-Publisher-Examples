@@ -1,5 +1,9 @@
 # AnyLog-Publisher-Examples
 
+## Bottling line incident
+
+[bottling_factory](MQTT/bottling_factory/README.md) replays one bottling shift onto two AnyLog nodes. Line 2 is stored on the first node. Line 1, Line 3, and the shared compressed-air supply are stored on the second. The MQTT topics each node consumes are in [bottling_factory/topics/README.md](MQTT/bottling_factory/topics/README.md).
+
 ## MQTT factory
 
 [MQTT/factory](MQTT/factory/README.md) publishes motor temperatures from one process. `config.yaml` sends `line_1` to the standalone node's broker and `line_2` to the operator node's broker. Each line has three motors, and the only measurement is temperature.
